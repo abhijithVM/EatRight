@@ -1,16 +1,19 @@
-/// Profile information collected by the onboarding screen.
-///
-/// This domain entity is independent of Flutter widgets and state management.
 class UserProfile {
   const UserProfile({
     required this.name,
-    required this.heightCm,
+    required this.age,
+    required this.gender,
     required this.weightKg,
-    required this.goal,
+    required this.heightCm,
+    required this.targetWeight,
+    required this.id,
   });
 
   final String name;
-  final double heightCm;
+  final int age;
+  final String gender;
   final double weightKg;
-  final String goal;
+  final double heightCm;
+  final int id;
+  final double targetWeight;
 }
