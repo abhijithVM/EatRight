@@ -1,9 +1,10 @@
+import 'package:eatright/features/profile/presentation/bloc/user_details_bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/widgets/app_dropdown_form_field.dart';
 import '../../../../core/widgets/app_primary_button.dart';
 import '../../../../core/widgets/app_text_form_field.dart';
-import '../../../diet_suggestions/presentation/pages/suggestions_screen.dart';
 import '../../domain/entities/user_profile.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -41,13 +42,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
       gender: _gender!,
       weightKg: double.parse(_weightController.text),
       heightCm: double.parse(_heightController.text),
-      id: 0, //  to generate or fetch this ID from a database
-      targetWeight: 0, //  to get this from the user or calculate it
+      id: 0, // Generate or fetch this ID from a database.
+      targetWeight: 0, // Ask the user or calculate this value later.
     );
 
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => SuggestionsScreen(profile: profile)),
-    );
+    context.read<UserDetailsBloc>().add(SaveUserDetails(profile));
   }
 
   @override

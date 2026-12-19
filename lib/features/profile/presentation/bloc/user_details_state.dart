@@ -6,11 +6,13 @@ sealed class UserDetailsState {}
 final class UserDetailsInitial extends UserDetailsState {}
 
 final class UserDetailsLoading extends UserDetailsState {}
+
 final class UserDetailsLoaded extends UserDetailsState {
   final UserProfile userDetails;
 
   UserDetailsLoaded(this.userDetails);
 }
+
 final class UserDetailsError extends UserDetailsState {
   final String message;
 
@@ -18,5 +20,3 @@ final class UserDetailsError extends UserDetailsState {
 }
 
 final class UserDetailsEmpty extends UserDetailsState {}
-
-
