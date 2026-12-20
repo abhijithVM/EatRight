@@ -1,4 +1,4 @@
-import 'package:eatright/features/profile/presentation/bloc/user_details_bloc.dart';
+import 'package:eatright/features/diet_suggestions/presentation/bloc/diet_suggestion_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -47,20 +47,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
       fitnessGoal: _fitnessGoal,
     );
 
-    context.read<UserDetailsBloc>().add(SaveUserDetailsEvent(profile));
+    context.read<DietSuggestionBloc>().add(GenerateDietSuggestions(profile));
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<UserDetailsBloc, UserDetailsState>(
+    return BlocListener<DietSuggestionBloc, DietSuggestionState>(
       listener: (context, state) {
-        if (state is UserDetailsLoaded) {
+        if (state is DietSuggestionLoaded) {
           Navigator.of(context).push(
             MaterialPageRoute(
-              builder: (_) => SuggestionsScreen(profile: state.userDetails),
+              builder: (_) => SuggestionsScreen(meals: state.meals),
             ),
           );
-        } else if (state is UserDetailsError) {
+        } else if (state is DietSuggestionError) {
           ScaffoldMessenger.of(context)
               .showSnackBar(SnackBar(content: Text(state.message)));
         }
