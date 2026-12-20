@@ -5,14 +5,14 @@ sealed class UserDetailsEvent {
   const UserDetailsEvent();
 }
 
-final class SaveUserDetails extends UserDetailsEvent {
-  const SaveUserDetails(this.userDetails);
+final class SaveUserDetailsEvent extends UserDetailsEvent {
+  const SaveUserDetailsEvent(this.userDetails);
 
   final UserProfile userDetails;
 }
 
-final class LoadUserDetails extends UserDetailsEvent {
-  const LoadUserDetails(this.userId);
+final class GetUserDetailsEvent extends UserDetailsEvent {
+  const GetUserDetailsEvent(this.userId);
 
   final int userId;
 }

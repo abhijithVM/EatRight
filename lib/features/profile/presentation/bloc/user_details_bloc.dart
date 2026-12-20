@@ -10,15 +10,15 @@ part 'user_details_state.dart';
 class UserDetailsBloc extends Bloc<UserDetailsEvent, UserDetailsState> {
   UserDetailsBloc({required this.saveUserProfile, required this.getUserProfile})
     : super(UserDetailsInitial()) {
-    on<SaveUserDetails>(_saveUserDetails);
-    on<LoadUserDetails>(_loadUserDetails);
+    on<SaveUserDetailsEvent>(_saveUserDetails);
+    on<GetUserDetailsEvent>(_loadUserDetails);
   }
 
   final SaveUserProfile saveUserProfile;
   final GetUserProfile getUserProfile;
 
   Future<void> _saveUserDetails(
-    SaveUserDetails event,
+    SaveUserDetailsEvent event,
     Emitter<UserDetailsState> emit,
   ) async {
     emit(UserDetailsLoading());
@@ -32,7 +32,7 @@ class UserDetailsBloc extends Bloc<UserDetailsEvent, UserDetailsState> {
   }
 
   Future<void> _loadUserDetails(
-    LoadUserDetails event,
+    GetUserDetailsEvent event,
     Emitter<UserDetailsState> emit,
   ) async {
     emit(UserDetailsLoading());

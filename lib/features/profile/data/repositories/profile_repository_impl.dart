@@ -18,6 +18,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
       weightKg: profile.weightKg,
       targetWeight: profile.targetWeight,
       gender: profile.gender,
+      fitnessGoal: profile.fitnessGoal,
     );
 
     return await remotedataSource.saveUserProfile(userProfileModel);

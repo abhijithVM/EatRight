@@ -1,4 +1,5 @@
 # Miscellaneous
+.env.groq.json
 *.class
 *.log
 *.pyc

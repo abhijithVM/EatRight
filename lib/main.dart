@@ -1,9 +1,7 @@
-import 'package:dio/dio.dart';
-import 'package:eatright/features/profile/data/datasources/profile_remote_data_source.dart';
-import 'package:eatright/features/profile/data/repositories/profile_repository_impl.dart';
-import 'package:eatright/features/profile/domain/usecases/get_user_profile.dart';
-import 'package:eatright/features/profile/domain/usecases/save_user_profile.dart';
-import 'package:eatright/features/profile/presentation/bloc/user_details_bloc.dart';
+import 'package:eatright/features/diet_suggestions/data/datasources/diet_suggestion_remote_data_source.dart';
+import 'package:eatright/features/diet_suggestions/data/repositories/diet_suggestion_repository_impl.dart';
+import 'package:eatright/features/diet_suggestions/domain/usecases/get_diet_suggestions.dart';
+import 'package:eatright/features/diet_suggestions/presentation/bloc/diet_suggestion_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,16 +10,13 @@ import 'app.dart';
 export 'app.dart' show MyApp;
 
 void main() {
-  final profileRepository = ProfileRepositoryImpl(
-    ProfileRemoteDataSourceImpl(Dio()),
-  );
+  const apiKey = String.fromEnvironment('GROQ_API_KEY');
+  final remoteDataSource = DietSuggestionRemoteDataSourceImpl(apiKey: apiKey);
+  final repository = DietSuggestionRepositoryImpl(remoteDataSource);
 
   runApp(
-    BlocProvider<UserDetailsBloc>(
-      create: (_) => UserDetailsBloc(
-        saveUserProfile: SaveUserProfile(profileRepository),
-        getUserProfile: GetUserProfile(profileRepository),
-      ),
+    BlocProvider<DietSuggestionBloc>(
+      create: (_) => DietSuggestionBloc(GetDietSuggestions(repository)),
       child: const MyApp(),
     ),
   );
