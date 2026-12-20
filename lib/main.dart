@@ -10,7 +10,7 @@ import 'app.dart';
 export 'app.dart' show MyApp;
 
 void main() {
-  const apiKey = String.fromEnvironment('OPENAI_API_KEY');
+  const apiKey = String.fromEnvironment('GROQ_API_KEY');
   final remoteDataSource = DietSuggestionRemoteDataSourceImpl(apiKey: apiKey);
   final repository = DietSuggestionRepositoryImpl(remoteDataSource);
 

@@ -15,67 +15,22 @@ class DietSuggestionRemoteDataSourceImpl
 
   final String _apiKey;
 
-  static const _responseSchema = {
-    'type': 'object',
-    'additionalProperties': false,
-    'properties': {
-      'meals': {
-        'type': 'array',
-        'items': {
-          'type': 'object',
-          'additionalProperties': false,
-          'properties': {
-            'mealType': {
-              'type': 'string',
-              'enum': ['breakfast', 'lunch', 'dinner', 'snack'],
-            },
-            'name': {'type': 'string'},
-            'ingredients': {
-              'type': 'array',
-              'items': {'type': 'string'},
-            },
-            'reason': {'type': 'string'},
-            'imageUrl': {'type': 'string'},
-            'proteinPer100g': {'type': 'number'},
-            'fatPer100g': {'type': 'number'},
-          },
-          'required': [
-            'mealType',
-            'name',
-            'ingredients',
-            'reason',
-            'imageUrl',
-            'proteinPer100g',
-            'fatPer100g',
-          ],
-        },
-      },
-    },
-    'required': ['meals'],
-  };
-
   @override
   Future<List<DietSuggestionModel>> getSuggestions(UserProfile profile) async {
     if (_apiKey.trim().isEmpty) {
       throw StateError(
-        'OpenAI API key is missing. Run with '
-        '--dart-define=OPENAI_API_KEY=your_key.',
+        'Groq API key is missing. Add it to .env.groq.json and run with '
+        '--dart-define-from-file=.env.groq.json.',
       );
     }
 
     final model = ChatOpenAI(
       apiKey: _apiKey,
+      baseUrl: 'https://api.groq.com/openai/v1',
       defaultOptions: ChatOpenAIOptions(
-        model: ChatOpenAI.defaultModel,
+        model: 'llama-3.3-70b-versatile',
         temperature: 0.4,
-        responseFormat: ChatOpenAIResponseFormat.jsonSchema(
-          const ChatOpenAIJsonSchema(
-            name: 'diet_meal_suggestions',
-            description: 'Meal ideas and approximate nutrition per 100 grams.',
-            strict: true,
-            schema: _responseSchema,
-          ),
-        ),
+        responseFormat: ChatOpenAIResponseFormat.jsonObject,
       ),
     );
 
@@ -83,7 +38,9 @@ class DietSuggestionRemoteDataSourceImpl
       (
         ChatMessageType.system,
         'You create general meal ideas for a fitness and diet-planning demo. '
-            'Return meals as JSON matching the required schema. Provide 4 meals: '
+            'Return a JSON object with a meals array. Every meal must include '
+            'mealType, name, ingredients, reason, imageUrl, proteinPer100g, '
+            'and fatPer100g. Provide 4 meals: '
             'breakfast, lunch, dinner, and one snack. Ingredients must be short '
             'strings. proteinPer100g and fatPer100g are approximate grams per '
             '100 grams of the prepared meal. Do not claim clinical accuracy or '
