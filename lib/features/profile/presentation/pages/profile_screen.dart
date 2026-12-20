@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/widgets/app_dropdown_form_field.dart';
 import '../../../../core/widgets/app_primary_button.dart';
 import '../../../../core/widgets/app_text_form_field.dart';
+import '../../domain/entities/profile_enums.dart';
 import '../../domain/entities/user_profile.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -21,8 +22,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final _weightController = TextEditingController();
   final _heightController = TextEditingController();
 
-  String? _gender;
-  String _fitnessGoal = 'Weight loss';
+  Gender? _gender;
+  FitnessGoal _fitnessGoal = FitnessGoal.weightLoss;
 
   @override
   void dispose() {
@@ -39,14 +40,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final profile = UserProfile(
       name: _nameController.text.trim(),
       age: int.parse(_ageController.text),
-      gender: _gender!,
+      gender: _gender?? Gender.preferNotToSay,
       weightKg: double.parse(_weightController.text),
       heightCm: double.parse(_heightController.text),
-      id: 0, // Generate or fetch this ID from a database.
-      targetWeight: 0, // Ask the user or calculate this value later.
+      fitnessGoal: _fitnessGoal,
     );
 
-    context.read<UserDetailsBloc>().add(SaveUserDetails(profile));
+    context.read<UserDetailsBloc>().add(SaveUserDetailsEvent(profile));
   }
 
   @override
@@ -81,20 +81,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
               },
             ),
             const SizedBox(height: 16),
-            AppDropdownFormField<String>(
-              labelText: 'Sex',
+            AppDropdownFormField<Gender>(
+              labelText: 'Gender',
               initialValue: _gender,
               items: const [
-                DropdownMenuItem(value: 'Female', child: Text('Female')),
-                DropdownMenuItem(value: 'Male', child: Text('Male')),
-                DropdownMenuItem(value: 'Other', child: Text('Other')),
+                DropdownMenuItem(value: Gender.female, child: Text('Female')),
+                DropdownMenuItem(value: Gender.male, child: Text('Male')),
+                DropdownMenuItem(value: Gender.other, child: Text('Other')),
                 DropdownMenuItem(
-                  value: 'Prefer not to say',
+                  value: Gender.preferNotToSay,
                   child: Text('Prefer not to say'),
                 ),
               ],
               onChanged: (value) => setState(() => _gender = value),
-              validator: (value) => value == null ? 'Select your sex' : null,
+              validator: (value) => value == null ? 'Select your gender' : null,
             ),
             const SizedBox(height: 16),
             AppTextFormField(
@@ -119,16 +119,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
               validator: _positiveNumberValidator,
             ),
             const SizedBox(height: 16),
-            AppDropdownFormField<String>(
+            AppDropdownFormField<FitnessGoal>(
               labelText: 'Fitness goal',
               initialValue: _fitnessGoal,
               items: const [
                 DropdownMenuItem(
-                  value: 'Weight loss',
+                  value: FitnessGoal.weightLoss,
                   child: Text('Weight loss'),
                 ),
                 DropdownMenuItem(
-                  value: 'Weight gain',
+                  value: FitnessGoal.weightGain,
                   child: Text('Weight gain'),
                 ),
               ],
